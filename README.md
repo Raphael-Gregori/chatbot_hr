@@ -48,12 +48,6 @@ Le projet avance par itérations. À chaque itération, je réponds à **la mêm
 
 **Objectif :** [à compléter]
 
-## Ajouter une itération
-
-1. Copier le bloc « Itération 4 » ci-dessus.
-2. Changer le numéro, le nom et l'objectif.
-3. Répondre à la question de `QUESTION.md`, sans modifier la consigne.
-
 ## Règles du chatbot
 
 - Répondre uniquement à partir des fichiers fournis.
