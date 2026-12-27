@@ -23,7 +23,7 @@ Le projet avance par itérations. À chaque itération, je réponds à **la mêm
 
 ### Itération 2 : recherche dans les fichiers (RAG)
 
-**Objectif :** retrouver les passages utiles dans les fichiers avant de répondre.
+**Objectif :** retrouver les passages utiles dans une grande collection de fichiers avant de répondre.
 
 - Citer le fichier utilisé.
 - Répondre « je ne sais pas » quand l'information n'est pas dans les fichiers.
@@ -36,11 +36,11 @@ Le projet avance par itérations. À chaque itération, je réponds à **la mêm
 
 **Réponse à la question :** Comment garantir la confidentialité des demandes des utilisateurs et limiter au maximum la fuite de données privées ?
 
-### Itération 4 : truc
+### Itération 4 : Converter
 
-**Objectif :** [à compléter]
+**Objectif :** trouver un moyen de convertir n'importe quel type de fichier (pdf, odt, excel) en un format commun (type markdown par exemple).
 
-**Réponse à la question :** [à compléter]
+**Réponse à la question :** Et si les fichiers sont tous de type différents avec une extension différente
 
 ### Itération 5 : truc
 
