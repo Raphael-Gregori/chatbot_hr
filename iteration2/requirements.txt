@@ -1,0 +1,6 @@
+ollama==0.6.5
+pypdf==7.4.2
+pillow==13.0.0
+pypdfium2==5.16.1
+pytesseract==0.3.13
+python-docx==1.2.0
