@@ -16,6 +16,7 @@
 - L'OCR peut se tromper sur des caractères selon leur lisibilité.
 - ~~le chatbot ne peut pas lire les subfolders.~~
 - Le chatbot ne peut pas lire les JPEGs et ne peut lire uniquement les PDFs ou les ODTs.
+- Les données entrées dans les PDFs n'ont pas été vérifiés et peuvent être sujets au prompt injection.
 
 ### Remarque
 
