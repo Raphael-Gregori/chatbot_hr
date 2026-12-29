@@ -1,4 +1,4 @@
-"""Assistant RH, itération 1 : IA locale, toutes les fiches dans le prompt système.
+"""Assistant RH, itération 2 : IA locale, fiches PDF (texte ou scan) et Word dans le prompt système.
 
 Usage : python chatbot.py
 """
@@ -9,11 +9,16 @@ import time
 from pathlib import Path
 
 import ollama
+import pypdfium2
+import pytesseract
+from docx import Document
+from docx.table import Table
 from pypdf import PdfReader
 
 MODEL = "qwen2.5:3b"  # environ 2 Go sur le disque
-SHEETS_DIR = Path(__file__).resolve().parent.parent / "Fiches_pdf"
+SHEETS_DIR = Path(__file__).resolve().parent.parent / "Fiches_pdf_avec_scans"
 STARTUP_TIMEOUT = 30  # secondes
+OCR_DPI = 200  # résolution de l'image envoyée à l'OCR
 
 INSTRUCTIONS = """Tu es un assistant RH. Tu réponds en français à la question d'un agent.
 
@@ -66,14 +71,66 @@ def install_model():
     print()
 
 
+def ocr_page(path, index):
+    """Transforme une page de PDF en image, puis lit son texte avec Tesseract."""
+    with pypdfium2.PdfDocument(path) as pdf:
+        image = pdf[index].render(scale=OCR_DPI / 72).to_pil()  # 72 points par pouce dans un PDF
+    try:
+        return pytesseract.image_to_string(image, lang="fra")
+    except (pytesseract.TesseractNotFoundError, pytesseract.TesseractError) as error:
+        sys.exit(
+            f"Lecture du scan {path.name} impossible : {error}\n"
+            "Installez Tesseract et le français : sudo dnf install tesseract tesseract-langpack-fra"
+        )
+
+
+def read_pdf(path):
+    """Extrait le texte de chaque page. Une page sans texte est un scan : on utilise l'OCR."""
+    pages = []
+    for index, page in enumerate(PdfReader(path).pages):
+        text = page.extract_text()
+        if not text.strip():
+            print(f"  {path.name} : page {index + 1} sans texte, lecture par OCR...")
+            text = ocr_page(path, index)
+        pages.append(text)
+    return "\n".join(pages)
+
+
+def read_docx(path):
+    """Renvoie les paragraphes et les tableaux d'un fichier Word, dans l'ordre du document."""
+    lines = []
+    for block in Document(path).iter_inner_content():
+        if isinstance(block, Table):
+            lines += [" | ".join(cell.text for cell in row.cells) for row in block.rows]
+        else:
+            lines.append(block.text)
+    return "\n".join(lines)
+
+
+# Pour gérer un nouveau format : écrire une fonction de lecture et l'ajouter ici.
+READERS = {".pdf": read_pdf, ".docx": read_docx}
+
+
 def load_sheets():
-    """Renvoie le texte de tous les PDF, chacun précédé de son nom de fichier."""
+    """Renvoie le texte de toutes les fiches, chacune précédée de son nom de fichier."""
+    print(f"Lecture des fiches dans {SHEETS_DIR.name}/")
     sheets = []
-    for pdf in sorted(SHEETS_DIR.glob("*.pdf")):
-        text = "\n".join(page.extract_text() for page in PdfReader(pdf).pages)
-        sheets.append(f"### {pdf.name}\n{text.strip()}")
+    for path in sorted(SHEETS_DIR.rglob("*")):
+        if path.is_dir() or path.name.startswith((".", "~$")):  # fichiers cachés et verrous de LibreOffice ou Word
+            continue
+        reader = READERS.get(path.suffix.lower())
+        if reader is None:
+            print(f"  {path.name} : IGNORÉ (format non géré)")
+            continue
+        text = reader(path).strip()
+        if not text:
+            print(f"  {path.name} : IGNORÉ (aucun texte trouvé)")
+            continue
+        print(f"  {path.name} : OK ({len(text)} caractères)")
+        sheets.append(f"### {path.name}\n{text}")
     if not sheets:
-        sys.exit(f"Aucune fiche PDF trouvée dans {SHEETS_DIR}")
+        sys.exit(f"Aucune fiche lisible trouvée dans {SHEETS_DIR}")
+    print(f"{len(sheets)} fiches chargées.\n")
     return "\n\n".join(sheets)
 
 
@@ -97,6 +154,7 @@ def main():
     sheets = load_sheets()
     start_server()
     install_model()
+    print(f"Modèle {MODEL} disponible.")
     print("Assistant RH prêt. Tapez « quitter » pour sortir.\n")
     while True:
         question = input("Votre question : ").strip()
