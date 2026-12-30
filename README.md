@@ -14,8 +14,10 @@ Le projet avance par itérations. À chaque itération, je réponds à **la mêm
 | `README.md` | Les itérations et leurs réponses |
 | `Fiches_pdf/` | Les quatre fiches de la consigne, en PDF avec texte |
 | `Fiches_pdf_avec_scans/` | Huit fiches de test : PDF avec texte, PDF scannés, Word et JPEG |
+| `Fiches_rag/` | Trente-deux fiches de test pour la recherche : les huit précédentes et vingt-quatre nouvelles |
 | `iteration0/` | Le prompt testé dans Claude et son bilan |
 | `iteration1/`, `iteration2/` | Le code, un `README.md` pour l'installer et le lancer, et le bilan des tests (`DETTE_TECHNIQUE_0X.md`) |
+| `iteration3/` | Le code et un `README.md` pour l'installer et le lancer (bilan des tests à venir) |
 
 ## Avancement
 
@@ -24,22 +26,24 @@ Le projet avance par itérations. À chaque itération, je réponds à **la mêm
 | 0 | Preuve de concept dans Claude | Fait |
 | 1 | IA locale sur mon PC | Fait |
 | 2 | Lecture de plusieurs types de fichiers | Fait pour les PDF (texte ou scan) et Word |
-| 3 | Recherche dans les fichiers (RAG) | À faire |
+| 3 | Recherche dans les fichiers (RAG) | Code terminé, tests en cours |
 | 4 | Multi-utilisateur et confidentialité | À faire |
 | 5 | Requête à une API externe | À définir |
 
 ## Lancer le prototype
 
-La version la plus récente est dans `iteration2/`. Il faut Python 3.10 ou plus récent, [Ollama](https://ollama.com/download) et Tesseract avec ses données françaises (détails dans [`iteration2/README.md`](iteration2/README.md)).
+La version la plus récente est dans `iteration3/`. Ses réponses sont encore en cours de test : la dernière version testée est dans [`iteration2/`](iteration2/README.md).
+
+Il faut Python 3.11 ou plus récent, [Ollama](https://ollama.com/download) et Tesseract avec ses données françaises (détails dans [`iteration3/README.md`](iteration3/README.md)).
 
 ```bash
-cd iteration2
+cd iteration3
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 .venv/bin/python chatbot.py
 ```
 
-Au premier lancement, le modèle est téléchargé (environ 2 Go).
+Au premier lancement, les deux modèles sont téléchargés (environ 3,5 Go) et toutes les fiches sont lues.
 
 ## Itérations
 
@@ -88,6 +92,16 @@ Voir le [mode d'emploi](iteration2/README.md) et le [bilan](iteration2/DETTE_TEC
 
 - Citer le fichier utilisé.
 - Répondre « Je ne trouve pas cette information dans les fiches. » quand l'information n'est pas dans les fichiers.
+
+**État :** le code est terminé, les tests sont en cours. Le chatbot découpe les fiches en passages, retrouve les quatre plus proches de la question avec `bge-m3`, puis les donne à `qwen2.5:3b` pour rédiger la réponse. Si aucun passage n'est assez proche, il indique que l'information est absente, sans appeler le modèle.
+
+**Reste à faire :**
+
+- Tester la recherche et les réponses sur les six questions de démonstration.
+- Ajuster `MIN_SCORE`, le score minimal d'un passage (0,45 est une valeur de départ).
+- Écrire le bilan des tests.
+
+Voir le [mode d'emploi](iteration3/README.md).
 
 ### Itération 4 : multi-utilisateur et confidentialité
 
