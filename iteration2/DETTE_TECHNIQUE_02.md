@@ -1,6 +1,6 @@
 # Dette technique
 
-## Test 1 : IA locale (2 Go de RAM), mêmes questions
+## Test 2 : IA locale (modèle de 2 Go), mêmes questions
 
 ### Avantages
 
@@ -15,7 +15,7 @@
 - On ne peut poser qu'une question. Le contexte est réinitialisé à chaque question pour sauvegarder la fenêtre de contexte très raccourcie
 - L'OCR peut se tromper sur des caractères selon leur lisibilité.
 - ~~le chatbot ne peut pas lire les subfolders.~~
-- Le chatbot ne peut pas lire les JPEGs et ne peut lire uniquement les PDFs ou les ODTs.
+- Le chatbot ne peut pas lire les JPEGs et ne peut lire que les PDFs et les fichiers Word (`.docx`).
 - Les données entrées dans les PDFs n'ont pas été vérifiés et peuvent être sujets au prompt injection.
 
 ### Remarque

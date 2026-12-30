@@ -34,7 +34,8 @@ Tapez `quitter` pour sortir.
 
 ## Fonctionnement
 
-1. Le texte des PDF est extrait avec `pypdf`.2. Le serveur Ollama est lancé s'il ne répond pas.
+1. Le texte des PDF est extrait avec `pypdf`.
+2. Le serveur Ollama est lancé s'il ne répond pas.
 3. Le modèle `qwen2.5:3b` est téléchargé s'il est absent.
 4. Chaque question est envoyée au modèle avec les règles et toutes les fiches dans le prompt système. Les questions sont indépendantes : le chatbot ne garde pas la conversation en mémoire.
 

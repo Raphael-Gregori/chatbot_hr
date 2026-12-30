@@ -12,8 +12,42 @@ Le projet avance par itérations. À chaque itération, je réponds à **la mêm
 |---|---|
 | `QUESTION.md` | La consigne, toujours la même |
 | `README.md` | Les itérations et leurs réponses |
+| `Fiches_pdf/` | Les quatre fiches de la consigne, en PDF avec texte |
+| `Fiches_pdf_avec_scans/` | Huit fiches de test : PDF avec texte, PDF scannés, Word et JPEG |
+| `iteration0/` | Le prompt testé dans Claude et son bilan |
+| `iteration1/`, `iteration2/` | Le code, un `README.md` pour l'installer et le lancer, et le bilan des tests (`DETTE_TECHNIQUE_0X.md`) |
+
+## Avancement
+
+| Itération | Sujet | État |
+|---|---|---|
+| 0 | Preuve de concept dans Claude | Fait |
+| 1 | IA locale sur mon PC | Fait |
+| 2 | Lecture de plusieurs types de fichiers | Fait pour les PDF (texte ou scan) et Word |
+| 3 | Recherche dans les fichiers (RAG) | À faire |
+| 4 | Multi-utilisateur et confidentialité | À faire |
+| 5 | Requête à une API externe | À définir |
+
+## Lancer le prototype
+
+La version la plus récente est dans `iteration2/`. Il faut Python 3.10 ou plus récent, [Ollama](https://ollama.com/download) et Tesseract avec ses données françaises (détails dans [`iteration2/README.md`](iteration2/README.md)).
+
+```bash
+cd iteration2
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+.venv/bin/python chatbot.py
+```
+
+Au premier lancement, le modèle est téléchargé (environ 2 Go).
 
 ## Itérations
+
+### Itération 0 : preuve de concept dans Claude
+
+**Objectif :** vérifier qu'un simple prompt contenant les quatre fiches suffit pour répondre.
+
+**Résultat :** les réponses sont assez précises, même sur des questions indirectes, mais les données passent par un service externe non maîtrisé (RGPD). Voir le [prompt](iteration0/PROMPT.md) et le [bilan](iteration0/DETTE_TECHNIQUE.md).
 
 ### Itération 1 : IA locale sur mon PC
 
@@ -21,30 +55,49 @@ Le projet avance par itérations. À chaque itération, je réponds à **la mêm
 
 **Objectif :** avoir un truc qui marche.
 
-### Itération 2 : recherche dans les fichiers (RAG)
+**Résultat :** un chatbot en ligne de commande. Le modèle `qwen2.5:3b` tourne en local avec Ollama et reçoit toutes les fiches dans son prompt.
+
+- Il répond bien quand la réponse est directement dans les fiches, et les données restent sur le PC.
+- Il cite parfois une source alors qu'il n'a pas trouvé l'information.
+- Chaque question est indépendante : il ne garde pas la conversation en mémoire.
+- Il ne lit que les PDF dont le texte est extractible.
+
+Voir le [mode d'emploi](iteration1/README.md) et le [bilan](iteration1/DETTE_TECHNIQUE_01.md).
+
+### Itération 2 : lecture de plusieurs types de fichiers
+
+**Réponse à la question :** et si les fichiers sont tous de types différents, avec une extension différente ?
+
+**Objectif :** extraire le texte de n'importe quel type de fichier pour le donner au modèle.
+
+**Résultat :** le chatbot lit aussi les PDF scannés (OCR avec Tesseract), les fichiers Word (`.docx`) et les sous-dossiers. Les autres formats sont ignorés, avec un avertissement.
+
+- L'OCR peut se tromper sur des caractères, selon la qualité du scan.
+- Quand l'information manque, il peut inventer une réponse et citer une fiche non pertinente.
+- Le contenu des fichiers n'est pas vérifié : une fiche piégée pourrait détourner le chatbot (prompt injection).
+
+**Reste à faire :** les images (JPEG), les fichiers ODT et Excel.
+
+Voir le [mode d'emploi](iteration2/README.md) et le [bilan](iteration2/DETTE_TECHNIQUE_02.md).
+
+### Itération 3 : recherche dans les fichiers (RAG)
 
 **Réponse à la question :** et si la fenêtre de contexte ne suffisait pas à contenir toutes les fiches.
 
 **Objectif :** retrouver les passages utiles dans une grande collection de fichiers avant de répondre.
 
 - Citer le fichier utilisé.
-- Répondre « je ne sais pas » quand l'information n'est pas dans les fichiers.
+- Répondre « Je ne trouve pas cette information dans les fiches. » quand l'information n'est pas dans les fichiers.
 
-### Itération 3 : multi-utilisateur et confidentialité
+### Itération 4 : multi-utilisateur et confidentialité
 
 **Réponse à la question :** Comment garantir la confidentialité des demandes des utilisateurs et limiter au maximum la fuite de données privées ?
 
 **Objectif :** permettre à plusieurs personnes d'utiliser le chatbot sans que leurs conversations soient lisibles, y compris par le service IT.
 
-### Itération 4 : Converter
-
-**Réponse à la question :** Et si les fichiers sont tous de type différents avec une extension différente
-
-**Objectif :** trouver un moyen de convertir n'importe quel type de fichier (pdf, odt, excel) en un format commun (type markdown par exemple).
-
 ### Itération 5 : Par requête API externe ?
 
-**Réponse à la question :** Et si pour des raisons précises  , on aurait d'une grosse fenêtre de contexte non indisponible en local ?
+**Réponse à la question :** Et si on avait besoin d'une grande fenêtre de contexte, indisponible en local ?
 
 **Objectif :** [à compléter]
 

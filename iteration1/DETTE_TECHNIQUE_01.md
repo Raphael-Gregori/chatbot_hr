@@ -1,6 +1,6 @@
 # Dette technique
 
-## Test 1 : IA locale (2 Go de RAM), mêmes questions
+## Test 1 : IA locale (modèle de 2 Go), mêmes questions
 
 ### Avantages
 
