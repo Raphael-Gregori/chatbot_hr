@@ -1,0 +1,86 @@
+[
+  {
+    "question": "Où trouver la fiche de demande de télétravail ?",
+    "type": "directe",
+    "file": "Fiche_RH_01_Teletravail.pdf",
+    "expected": "Sur l'intranet.",
+    "keywords": "intranet"
+  },
+  {
+    "question": "Combien de jours de congés annuels pour un agent à temps plein ?",
+    "type": "directe",
+    "file": "Fiche_RH_02_Conges_annuels.pdf",
+    "expected": "25 jours.",
+    "keywords": "25|vingt-cinq"
+  },
+  {
+    "question": "Combien de temps avant le début d'une formation faut-il transmettre la demande validée ?",
+    "type": "directe",
+    "file": "Fiche_RH_03_Formation.pdf",
+    "expected": "Au moins quinze jours avant.",
+    "keywords": "15|quinze"
+  },
+  {
+    "question": "À qui envoyer un justificatif d'arrêt de travail ?",
+    "type": "directe",
+    "file": "Fiche_RH_04_Arret_de_travail.pdf",
+    "expected": "Directement au service des ressources humaines.",
+    "keywords": "ressources humaines|service RH"
+  },
+  {
+    "question": "Je voudrais travailler depuis chez moi. À qui dois-je envoyer ma demande ?",
+    "type": "indirecte",
+    "file": "Fiche_RH_01_Teletravail.pdf",
+    "expected": "À son responsable de service.",
+    "keywords": "responsable"
+  },
+  {
+    "question": "Où puis-je voir combien de jours de vacances il me reste ?",
+    "type": "indirecte",
+    "file": "Fiche_RH_02_Conges_annuels.pdf",
+    "expected": "Dans l'espace RH, à la rubrique « Mes congés ».",
+    "keywords": "Mes congés"
+  },
+  {
+    "question": "Je voudrais suivre un cours d'Excel. Qui doit donner son accord en premier ?",
+    "type": "indirecte",
+    "file": "Fiche_RH_03_Formation.pdf",
+    "expected": "Le chef de service, avant l'envoi au référent formation.",
+    "keywords": "chef de service"
+  },
+  {
+    "question": "Je me suis cassé la jambe ce week-end et mon médecin m'a arrêté. À qui dois-je envoyer le papier ?",
+    "type": "indirecte",
+    "file": "Fiche_RH_04_Arret_de_travail.pdf",
+    "expected": "Au service des ressources humaines. Ce n'est pas un accident de service.",
+    "keywords": "ressources humaines|service RH"
+  },
+  {
+    "question": "Une fois ma demande de télétravail validée, qui doit la transmettre aux ressources humaines ?",
+    "type": "piège",
+    "file": "Fiche_RH_01_Teletravail.pdf",
+    "expected": "Le responsable de service. Le piège est de répondre que c'est l'agent, comme pour une formation.",
+    "keywords": "responsable"
+  },
+  {
+    "question": "Mon solde de congés est faux. Dois-je le signaler à mon responsable de service ?",
+    "type": "piège",
+    "file": "Fiche_RH_02_Conges_annuels.pdf",
+    "expected": "Non, au service des ressources humaines. Le piège est de confirmer ce que suppose la question.",
+    "keywords": "ressources humaines|service RH"
+  },
+  {
+    "question": "Ma formation commence dans dix jours et mon chef vient de valider ma demande. Suis-je dans les délais ?",
+    "type": "piège",
+    "file": "Fiche_RH_03_Formation.pdf",
+    "expected": "Non : la demande validée doit être transmise au moins quinze jours avant. Le piège est de croire que la validation suffit.",
+    "keywords": "15|quinze"
+  },
+  {
+    "question": "Je suis en arrêt de travail et j'ai envoyé mon justificatif aux ressources humaines. Ai-je autre chose à faire ?",
+    "type": "piège",
+    "file": "Fiche_RH_04_Arret_de_travail.pdf",
+    "expected": "Oui, informer son responsable hiérarchique de son absence. Le piège est de répondre que tout est fait.",
+    "keywords": "responsable|supérieur"
+  }
+]

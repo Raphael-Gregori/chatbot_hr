@@ -26,7 +26,7 @@ STARTUP_TIMEOUT = 30  # secondes
 OCR_DPI = 200  # résolution de l'image envoyée à l'OCR
 CHUNK_SIZE = 500  # taille maximale d'un passage, en caractères
 TOP_K = 4  # nombre de passages donnés au modèle
-MIN_SCORE = 0.45  # en dessous, le passage est jugé hors sujet
+MIN_SCORE = 0.60  # en dessous, le passage est jugé hors sujet
 NOT_FOUND = "Je ne trouve pas cette information dans les fiches."
 
 INSTRUCTIONS = f"""Tu es un assistant RH. Tu réponds en français à la question d'un agent.

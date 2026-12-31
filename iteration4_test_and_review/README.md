@@ -21,7 +21,7 @@ Le terminal affiche la question en cours, la réponse, le verdict et la durée. 
 
 ## Questions
 
-Elles sont dans [`questions.json`](questions.json) : deux directes, cinq indirectes (la question n'utilise pas les mots de la fiche) et cinq pièges.
+Elles sont dans [`questions.json`](questions.json) : quatre directes, quatre indirectes (la question n'utilise pas les mots de la fiche) et quatre pièges. Toutes ont leur réponse dans les quatre fiches de la consigne (`Fiches_pdf/`), à raison de trois questions par fiche.
 
 | Champ | Contenu |
 |---|---|
@@ -41,10 +41,14 @@ Pour ajouter une question, ajouter un bloc dans ce fichier.
 | ⚠️ | Mot-clé présent sans la bonne source, ou refus qui cite une source |
 | ❌ | Mot-clé absent, réponse inventée ou refus à tort |
 
-Chaque itération lit un dossier différent (4, 7 et 31 fiches lues). Si la fiche attendue n'a pas été lue par une itération, la bonne réponse est le refus. Les totaux ne mesurent donc pas la même difficulté : une itération qui lit moins de fiches a plus de refus à donner.
+Les quatre fiches sont lues par les trois itérations : les totaux sont donc comparables. Les itérations 2 et 3 doivent en plus retrouver la bonne fiche parmi 7 et 31 fiches lues.
+
+Si une question ajoutée porte sur une fiche qu'une itération ne lit pas, la réponse attendue pour cette itération est le refus.
 
 ## Limites
 
 - Le verdict cherche des mots-clés, il ne comprend pas la réponse. Une phrase fausse qui contient le bon mot-clé est acceptée.
 - Ces tests interrogent le vrai modèle : ils vérifient l'ensemble du chatbot, pas chaque fonction séparément.
+- Aucune question ne porte sur une information absente : ces tests ne vérifient pas que le chatbot sait refuser de répondre.
+- Les fiches scannées et Word ne sont pas testées.
 - Douze questions donnent une tendance, pas une mesure précise de la qualité.
