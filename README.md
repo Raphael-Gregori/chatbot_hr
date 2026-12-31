@@ -17,7 +17,8 @@ Le projet avance par itérations. À chaque itération, je réponds à **la mêm
 | `Fiches_rag/` | Trente-deux fiches de test pour la recherche : les huit précédentes et vingt-quatre nouvelles |
 | `iteration0/` | Le prompt testé dans Claude et son bilan |
 | `iteration1/`, `iteration2/` | Le code, un `README.md` pour l'installer et le lancer, et le bilan des tests (`DETTE_TECHNIQUE_0X.md`) |
-| `iteration3/` | Le code et un `README.md` pour l'installer et le lancer (bilan des tests à venir) |
+| `iteration3/` | Le code, un `README.md` pour l'installer et le lancer, et les améliorations prévues (`DETTE_TECHNIQUE_03.md`, bilan des tests à venir) |
+| `iteration4_test_and_review/` | Les questions de test, le script qui les pose aux itérations 1 à 3 et un `README.md` |
 
 ## Avancement
 
@@ -27,8 +28,9 @@ Le projet avance par itérations. À chaque itération, je réponds à **la mêm
 | 1 | IA locale sur mon PC | Fait |
 | 2 | Lecture de plusieurs types de fichiers | Fait pour les PDF (texte ou scan) et Word |
 | 3 | Recherche dans les fichiers (RAG) | Code terminé, tests en cours |
-| 4 | Multi-utilisateur et confidentialité | À faire |
-| 5 | Requête à une API externe | À définir |
+| 4 | Tests et revue des itérations 1 à 3 | Script terminé, tests à lancer |
+| 5 | Multi-utilisateur et confidentialité | À faire |
+| 6 | Requête à une API externe | À définir |
 
 ## Lancer le prototype
 
@@ -97,19 +99,29 @@ Voir le [mode d'emploi](iteration2/README.md) et le [bilan](iteration2/DETTE_TEC
 
 **Reste à faire :**
 
-- Tester la recherche et les réponses sur les six questions de démonstration.
+- Tester la recherche et les réponses, sur les six questions de démonstration et avec les tests de l'itération 4.
 - Ajuster `MIN_SCORE`, le score minimal d'un passage (0,45 est une valeur de départ).
 - Écrire le bilan des tests.
 
-Voir le [mode d'emploi](iteration3/README.md).
+Voir le [mode d'emploi](iteration3/README.md) et la [dette technique](iteration3/DETTE_TECHNIQUE_03.md).
 
-### Itération 4 : multi-utilisateur et confidentialité
+### Itération 4 : tests et revue
+
+**Réponse à la question :** comment vérifier et comparer les réponses des itérations 1, 2 et 3 ?
+
+**Objectif :** poser les douze mêmes questions (directes, indirectes et pièges) aux trois chatbots et réunir toutes les réponses dans un fichier Markdown.
+
+**État :** le script est terminé, les tests restent à lancer. Chaque réponse reçoit un verdict automatique (mots-clés et source citée), à confirmer par une relecture.
+
+Voir le [mode d'emploi](iteration4_test_and_review/README.md).
+
+### Itération 5 : multi-utilisateur et confidentialité
 
 **Réponse à la question :** Comment garantir la confidentialité des demandes des utilisateurs et limiter au maximum la fuite de données privées ?
 
 **Objectif :** permettre à plusieurs personnes d'utiliser le chatbot sans que leurs conversations soient lisibles, y compris par le service IT.
 
-### Itération 5 : Par requête API externe ?
+### Itération 6 : Par requête API externe ?
 
 **Réponse à la question :** Et si on avait besoin d'une grande fenêtre de contexte, indisponible en local ?
 
